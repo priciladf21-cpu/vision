@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VISION — Segurança do Trabalho e Meio Ambiente</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#22a122;
+    --green-light:#44c767;
+    --black:#111;
+    --muted:#666;
+    --border:#e6e6e6;
+    --bg:#fff;
+    --maxw:1100px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--black);font-family:'Open Sans',sans-serif}
+  a{color:inherit}
+
+  /* Barra superior fixa */
+  .topbar{position:sticky; top:0; z-index:1000; background:#fff; border-bottom:3px solid var(--green)}
+  .topbar-inner{max-width:var(--maxw); margin:0 auto; display:flex; align-items:center; gap:18px; padding:12px 16px}
+  .topbar img.logo{height:48px}
+  nav{margin-left:auto; display:flex; gap:18px; align-items:center; flex-wrap:wrap}
+  nav a{color:#000; text-decoration:none; font-weight:600; padding:8px 6px}
+  nav a:hover{text-decoration:underline}
+
+  /* Fundo com ícones animados (sutil) */
+  .bg-icons{position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.05}
+  .bg-icons svg{position:absolute; width:100px; height:100px; animation:float 10s ease-in-out infinite}
+  .helmet{top:12%; left:8%}
+  .tree{top:58%; left:20%; animation-delay:2s}
+  .laptop{top:28%; right:12%; animation-delay:4s}
+  @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+
+  /* Hero com texto à esquerda e logo à direita */
+  .hero-wrap{position:relative; z-index:1}
+  .hero{max-width:var(--maxw); margin:36px auto 0; padding:16px; display:flex; gap:28px; align-items:center; justify-content:center; flex-wrap:wrap}
+  .hero .title-box{min-width:280px; text-align:right}
+  .hero h1{margin:0; font-size:40px; line-height:1.05; font-weight:700; letter-spacing:.5px; color:#000}
+  .hero h1 .tagline{display:block; font-size:18px; margin-top:6px; color:var(--green-light); letter-spacing:.4px}
+  .hero img{height:220px; display:block}
+
+  /* Seções gerais */
+  main, .hero-wrap, .topbar{position:relative; z-index:1}
+  section{max-width:var(--maxw); margin:34px auto; padding:0 16px}
+  h2{font-size:28px; margin:0 0 12px; border-bottom:3px solid var(--green); display:inline-block; padding-bottom:6px}
+
+  /* EMPRESA */
+  #empresa p{line-height:1.8; text-align:justify; color:var(--black)}
+
+  /* SERVIÇOS */
+  #servicos ul{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px}
+  #servicos li{border:1px solid var(--border); border-radius:10px; padding:14px; font-weight:600; display:flex; gap:10px; align-items:flex-start}
+  #servicos li::before{content:'✔'; color:var(--green); font-weight:700}
+
+  /* CONTATO */
+  .contact{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px}
+  .contact a{text-decoration:none; font-weight:700}
+  .contact a:hover{text-decoration:underline}
+
+  /* UNIDADES + mapa */
+  .map-buttons{display:flex; gap:10px; justify-content:center; margin:8px 0 6px}
+  .map-buttons button{background:#000; color:#fff; border:none; padding:10px 16px; border-radius:8px; cursor:pointer; font-weight:700}
+  .map-buttons button:hover{opacity:.9}
+  iframe#mapa{width:100%; height:360px; border:0; border-radius:10px}
+
+  /* Rodapé */
+  footer{border-top:1px solid var(--border); color:var(--muted); text-align:center; padding:20px 12px; margin-top:40px}
+
+  /* WhatsApp flutuante (SVG inline para funcionar offline) */
+  .wa-float{position:fixed; right:18px; bottom:18px; width:58px; height:58px; border-radius:50%;
+    background:var(--green); display:flex; align-items:center; justify-content:center; box-shadow:0 10px 22px rgba(0,0,0,.18);
+    z-index:1200; transition:transform .15s ease}
+  .wa-float:hover{transform:scale(1.06)}
+  .wa-float svg{width:30px; height:30px; fill:#fff}
+
+  /* Responsivo */
+  @media(max-width:860px){
+    .hero{gap:18px}
+    .hero .title-box{text-align:center}
+    .hero img{height:180px}
+    .hero h1{font-size:34px}
+  }
+  @media(max-width:520px){
+    .hero img{height:150px}
+    .hero h1{font-size:28px}
+    .hero h1 .tagline{font-size:16px}
+  }
+</style>
+</head>
+<body>
+
+<!-- Ícones animados de fundo -->
+<div class="bg-icons" aria-hidden="true">
+  <!-- Capacete -->
+  <svg class="helmet" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <path d="M8 36v8h48v-8c0-11-9-20-20-20h-8C17 16 8 25 8 36zm10 0c0-7 5-12 12-12s12 5 12 12H18z" fill="#22a122"/>
+    <rect x="6" y="44" width="52" height="6" rx="3" fill="#22a122"/>
+  </svg>
+  <!-- Árvore -->
+  <svg class="tree" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="32" cy="20" r="14" fill="#22a122"/>
+    <path d="M30 34h4v18h-4z" fill="#22a122"/>
+    <path d="M18 30c0 8 7 12 14 12s14-4 14-12H18z" fill="#22a122"/>
+  </svg>
+  <!-- Notebook -->
+  <svg class="laptop" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <rect x="10" y="14" width="44" height="28" rx="3" fill="#22a122"/>
+    <rect x="6" y="44" width="52" height="6" rx="3" fill="#22a122"/>
+  </svg>
+</div>
+
+<!-- Barra superior -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <img class="logo" src="logo.png" alt="VISION Logo">
+    <nav>
+      <a href="#empresa">EMPRESA</a>
+      <a href="#servicos">SERVIÇOS</a>
+      <a href="#contato">CONTATO</a>
+      <a href="#unidades">UNIDADES</a>
+      <a href="https://www.instagram.com/priciladafre" target="_blank" aria-label="Instagram">📸 Instagram</a>
+    </nav>
+  </div>
+</div>
+
+<!-- HERO com texto à esquerda e logo maior à direita -->
+<div class="hero-wrap">
+  <div class="hero">
+    <div class="title-box">
+      <h1>
+        VISION
+        <span class="tagline">SEGURANÇA DO TRABALHO E MEIO AMBIENTE</span>
+      </h1>
+    </div>
+    <img src="logo.png" alt="Logo VISION grande">
+  </div>
+</div>
+
+<main>
+  <section id="empresa">
+    <h2>EMPRESA</h2>
+    <p>
+      A <strong>VISION SEGURANÇA DO TRABALHO E MEIO AMBIENTE</strong> visa desenvolver um trabalho de gestão da Saúde e Segurança do trabalho nas empresas buscando, além da proteção do trabalhador, a segurança jurídica, prevenção de perdas financeiras e contenção de tributos que possam ser majorados pelo desempenho atingido, gerando as soluções necessárias usando das estratégias mais assertivas e, a longo prazo, elevando o nível cultural da organização.
+    </p>
+  </section>
+
+  <section id="servicos">
+    <h2>SERVIÇOS</h2>
+    <ul>
+      <li>Consultoria Ambiental</li>
+      <li>Assessoria de Segurança do Trabalho</li>
+      <li>Auditoria</li>
+      <li>Assistência Técnica em Perícias</li>
+      <li>Gestão do eSocial</li>
+      <li>Gestão dos Exames Ocupacionais</li>
+      <li>Treinamentos e Ordens de Serviço</li>
+      <li>Programas, Relatórios e Laudos</li>
+      <li>Licenciamento Ambiental e Emissão de Licenças</li>
+    </ul>
+  </section>
+
+  <section id="contato">
+    <h2>CONTATO</h2>
+    <div class="contact">
+      <div><a href="https://wa.me/5555997255271" target="_blank">📱 (55) 9 9725-5271</a></div>
+      <div><a href="mailto:visionseg.engenharia@gmail.com">✉️ visionseg.engenharia@gmail.com</a></div>
+      <div><a href="https://www.instagram.com/priciladafre" target="_blank">📸 @priciladafre</a></div>
+    </div>
+  </section>
+
+  <section id="unidades">
+    <h2>UNIDADES</h2>
+    <p style="text-align:center"><strong>Nova Prata/RS:</strong> Rua Osvaldo Aranha, 19</p>
+    <p style="text-align:center"><strong>Maximiliano de Almeida/RS:</strong> Rua Aparício Pires de Lima, 135, Centro</p>
+
+    <div class="map-buttons">
+      <button onclick="mostrarMapa('novaprata')">Nova Prata/RS</button>
+      <button onclick="mostrarMapa('maximiliano')">Maximiliano de Almeida/RS</button>
+    </div>
+    <p id="endereco" style="text-align:center; font-weight:700">Rua Osvaldo Aranha, 19, Nova Prata/RS</p>
+    <iframe id="mapa" src="https://www.google.com/maps?q=Rua+Osvaldo+Aranha,+19,+Nova+Prata,+RS&output=embed" allowfullscreen loading="lazy"></iframe>
+  </section>
+</main>
+
+<footer>
+  © 2025 VISION — Segurança do Trabalho e Meio Ambiente. Todos os direitos reservados.
+</footer>
+
+<!-- Botão WhatsApp flutuante -->
+<a class="wa-float" href="https://wa.me/5555997255271" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M19.11 17.27c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.14-.42-2.17-1.35-.8-.71-1.35-1.58-1.51-1.85-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.46-.84-2-.22-.53-.45-.46-.61-.46h-.52c-.18 0-.48.07-.73.34-.25.27-.96.94-.96 2.29 0 1.35.98 2.66 1.11 2.84.14.18 1.93 2.95 4.69 4.02.66.29 1.17.46 1.57.59.66.21 1.26.18 1.73.11.53.07 1.6-.65 1.83-1.3.23-.65.23-1.23.16-1.36zM27.94 4.06C25.02 1.14 21.2 0 16.58 0 7.5 0 .9 6.6.9 15.68c0 2.76.72 5.43 2.09 7.81L0 32l8.72-2.83c2.31 1.26 4.92 1.92 7.56 1.92h.01c9.08 0 15.68-6.6 15.68-15.68 0-4.19-1.63-8.12-4.55-11.05zM16.28 28.8h-.01c-2.45 0-4.85-.66-6.94-1.9l-.5-.3-5.18 1.68 1.7-5.04-.33-.52c-1.3-2.09-1.98-4.49-1.98-6.94 0-7.18 5.84-13.02 13.02-13.02 3.53 0 6.85 1.38 9.35 3.88 2.5 2.5 3.88 5.82 3.88 9.35 0 7.18-5.84 13.02-13.02 13.02z"/></svg>
+</a>
+
+<script>
+  function mostrarMapa(unidade){
+    const mapa=document.getElementById('mapa');
+    const endereco=document.getElementById('endereco');
+    if(unidade==='novaprata'){
+      mapa.src='https://www.google.com/maps?q=Rua+Osvaldo+Aranha,+19,+Nova+Prata,+RS&output=embed';
+      endereco.textContent='Rua Osvaldo Aranha, 19, Nova Prata/RS';
+    }else{
+      mapa.src='https://www.google.com/maps?q=Rua+Aparicio+Pires+de+Lima,+135,+Maximiliano+de+Almeida,+RS&output=embed';
+      endereco.textContent='Rua Aparício Pires de Lima, 135, Centro, Maximiliano de Almeida/RS';
+    }
+  }
+</script>
+</body>
+</html>
